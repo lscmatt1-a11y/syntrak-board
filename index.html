@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'none'" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Syntrak Team Board</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Syntrak Board" />
+  <meta name="theme-color" content="#031844" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --syn-blue: #031844;
+      --syn-navy-mid: #0b245b;
+      --syn-cobalt: #2C4286;
+      --syn-powder: #C1D7EB;
+      --syn-sand: #F8ECD9;
+      --syn-gold: #DAB26F;
+
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --ink: #0c1731;
+      --ink-2: #24324f;
+      --mute: #5c6b87;
+      --subtle: #8b98b1;
+      --line: rgba(3, 24, 68, 0.09);
+      --line-strong: rgba(3, 24, 68, 0.16);
+
+      --green-bg: #dcfce7;
+      --green-fg: #14532d;
+      --red-bg: #fee2e2;
+      --red-fg: #991b1b;
+      --blue-bg: #dbeafe;
+      --blue-fg: #1e3a8a;
+      --amber-bg: #fef3c7;
+      --amber-fg: #92400e;
+
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; }
+
+    /* Unlock Screen */
+    .lock-shell {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at 50% 0%, #0e2a66 0%, var(--syn-blue) 68%);
+    }
+    .lock-card {
+      width: min(400px, 100%);
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 24px 60px rgba(0, 8, 28, 0.36);
+    }
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--syn-cobalt);
+      background: rgba(193, 215, 235, 0.36);
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--syn-gold);
+    }
+    .lock-card h1 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.18;
+      color: var(--syn-blue);
+      margin-bottom: 6px;
+    }
+    .lock-sub {
+      font-size: 13.5px;
+      color: var(--mute);
+      margin-bottom: 20px;
+    }
+    .pin-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+    .pin-input {
+      width: 100%;
+      padding: 13px 14px;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      letter-spacing: 0.24em;
+      text-align: center;
+      color: var(--syn-blue);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 12px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pin-input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--syn-cobalt);
+    }
+    .pin-hint {
+      font-size: 12px;
+      color: var(--mute);
+      margin-top: 7px;
+    }
+    .keep-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 18px;
+      font-size: 13px;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .keep-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--syn-blue);
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--syn-blue);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.08s;
+    }
+    .primary-btn:active { transform: scale(0.99); }
+    .primary-btn:disabled { opacity: 0.55; cursor: default; }
+    .lock-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+      color: var(--mute);
+    }
+    .lock-msg.err { color: var(--red-fg); font-weight: 500; }
+
+    /* Main App Layout */
+    .app-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+    .topbar {
+      background: var(--syn-blue);
+      color: #fff;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 18px rgba(3, 24, 68, 0.16);
+    }
+    .topbar-inner {
+      max-width: 928px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(218, 178, 111, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--syn-gold);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .sync-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(193, 215, 235, 0.85);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ghost-top-btn {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(193, 215, 235, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .ghost-top-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .me-pill {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(218, 178, 111, 0.18);
+      border: 1px solid rgba(218, 178, 111, 0.45);
+      color: var(--syn-sand);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .main-pad { padding: 14px 16px 0; }
+
+    .zero-labour-note {
+      background: linear-gradient(90deg, rgba(193, 215, 235, 0.35), rgba(248, 236, 217, 0.45));
+      border: 1px solid rgba(44, 66, 134, 0.13);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 12.8px;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.08s;
+    }
+    .kpi-tile:active { transform: scale(0.985); }
+    .kpi-tile.active {
+      border-color: var(--syn-cobalt);
+      box-shadow: 0 0 0 2px rgba(44, 66, 134, 0.14);
+    }
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--syn-blue);
+      line-height: 1.1;
+    }
+    .kpi-tile.danger .kpi-num { color: var(--red-fg); }
+    .kpi-tile.good .kpi-num { color: var(--green-fg); }
+    .kpi-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--mute);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Controls & Filters */
+    .filter-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-row + .filter-row { margin-top: 9px; }
+    .search-in {
+      flex: 1 1 180px;
+      min-width: 0;
+      padding: 8px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .search-in:focus, .person-sel:focus {
+      outline: none;
+      border-color: var(--syn-cobalt);
+      background: #fff;
+    }
+    .person-sel {
+      flex: 0 1 185px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .chip-rail {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      width: 100%;
+    }
+    .chip-rail::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chip.active {
+      background: var(--syn-blue);
+      border-color: var(--syn-blue);
+      color: #fff;
+    }
+
+    /* Task Cards */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 4px 2px 9px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--syn-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--mute);
+    }
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: 0 2px 8px -4px rgba(3, 24, 68, 0.07);
+      transition: border-color 0.15s;
+    }
+    .task-card.is-blocked { border-left: 4px solid #dc2626; }
+    .task-card.is-mine { border-left: 4px solid var(--syn-cobalt); }
+    .task-card.is-done { opacity: 0.88; background: #fafdfb; border-left: 4px solid #16a34a; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+    .meta-left, .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tid {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--mute);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .ws-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--syn-cobalt);
+      background: rgba(193, 215, 235, 0.34);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .hard-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: #b91c1c;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .due-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--ink-2);
+    }
+    .due-pill.urgent { background: var(--red-bg); color: var(--red-fg); }
+    .due-pill.soon { background: var(--amber-bg); color: var(--amber-fg); }
+
+    .st-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .st-blocked { background: var(--red-bg); color: var(--red-fg); }
+    .st-progress { background: var(--blue-bg); color: var(--blue-fg); }
+    .st-todo { background: var(--amber-bg); color: var(--amber-fg); }
+    .st-done { background: var(--green-bg); color: var(--green-fg); }
+
+    .task-title {
+      font-size: 15.5px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .task-card.is-done .task-title {
+      text-decoration: line-through;
+      color: var(--mute);
+    }
+    .pic-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .pic-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--syn-blue);
+      background: #eef2f9;
+      border: 1px solid rgba(44, 66, 134, 0.14);
+      padding: 2px 8px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .pic-chip.me {
+      background: rgba(218, 178, 111, 0.28);
+      border-color: rgba(218, 178, 111, 0.7);
+    }
+    .update-box {
+      font-size: 13px;
+      color: var(--ink-2);
+      background: var(--surface-soft);
+      border-radius: 9px;
+      padding: 8px 10px;
+      border: 1px solid rgba(3, 24, 68, 0.05);
+      margin-bottom: 9px;
+    }
+    .resolved-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--green-fg);
+      background: var(--green-bg);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 9px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .act-done-btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(20, 83, 45, 0.22);
+      background: #15803d;
+      color: #fff;
+      font-size: 12.8px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .act-done-btn:hover { background: #166534; }
+    .act-done-btn:disabled, .act-sec-btn:disabled { opacity: 0.5; cursor: default; }
+    .act-sec-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .act-sec-btn.warn {
+      color: var(--red-fg);
+      border-color: rgba(185, 28, 28, 0.25);
+      background: #fffafa;
+    }
+
+    .note-drawer {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line-strong);
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .note-in {
+      flex: 1 1 190px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      font-size: 13.5px;
+    }
+
+    /* Resolved Scoreboard */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .score-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .score-card.active {
+      border-color: var(--syn-cobalt);
+      background: #f0f5ff;
+    }
+    .score-name { font-weight: 600; font-size: 13.5px; color: var(--syn-blue); }
+    .score-badge {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--green-bg);
+      color: var(--green-fg);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--mute);
+      font-size: 14px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line-strong);
+      padding: 7px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+    }
+    .bottom-nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mute);
+      padding: 7px 8px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nav-btn.active {
+      background: var(--syn-blue);
+      color: #fff;
+    }
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(3, 24, 68, 0.08);
+    }
+    .nav-btn.active .nav-count {
+      background: rgba(218, 178, 111, 0.25);
+      color: var(--syn-sand);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: var(--syn-blue);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(3, 24, 68, 0.28);
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .zero-labour-note { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const API_URL = 'https://script.google.com/macros/s/AKfycbzhL31v5Mfbr09WTGRrislbHguhXKaiTArY3ueid6Kx7C9HMVVnxTnLFxl8wsjSy9xgYg/exec';
+      const STORAGE_KEY = 'syntrak_team_board_v1';
+
+      const WORKSTREAMS = [
+        'All',
+        'Uni Games & Suits',
+        'Hardware & App',
+        'Growth & Competitions',
+        'Hiring & Booths',
+        'Finance & Legal'
+      ];
+
+      const state = {
+        pin: '',
+        keep: true,
+        unlocked: false,
+        loading: false,
+        busyId: '',
+        lockError: '',
+        tab: 'tasks',        // 'tasks' | 'resolved' | 'decisions'
+        scope: 'open',       // 'open' | 'mine' | 'week' | 'blocked'
+        person: 'ALL',
+        workstream: 'All',
+        search: '',
+        resolverFilter: 'ALL',
+        show2026Archive: false,
+        openDrawerId: '',
+        drawerMode: 'note',  // 'note' | 'block'
+        data: null
+      };
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const obj = JSON.parse(raw);
+          if (obj && typeof obj.pin === 'string' && obj.pin.length === 6) {
+            state.pin = obj.pin;
+          }
+          if (obj && obj.cachedData && obj.cachedData.ok) {
+            state.data = obj.cachedData;
+            state.unlocked = true;
+          }
+        } catch (_) {}
+      }
+
+      function saveSession(pin, data) {
+        try {
+          if (!state.keep) {
+            localStorage.removeItem(STORAGE_KEY);
+            return;
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            pin: pin,
+            cachedData: data || state.data
+          }));
+        } catch (_) {}
+      }
+
+      function clearSession() {
+        state.pin = '';
+        state.unlocked = false;
+        state.data = null;
+        state.lockError = '';
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        render();
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+      }
+
+      async function callApi(payload) {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(Object.assign({ app: 'syntrak_board', pin: state.pin }, payload))
+        });
+        return res.json();
+      }
+
+      function isAssignedTo(picStr, name) {
+        if (!name) return false;
+        const parts = String(picStr || '').split(/[,/&+]/).map(function (x) { return x.trim().toLowerCase(); });
+        const target = String(name).trim().toLowerCase();
+        return parts.some(function (p) { return p === target || p.indexOf(target) === 0; });
+      }
+
+      function daysFromToday(dueStr, todayIso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dueStr || '').trim());
+        const t = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(todayIso || '').trim());
+        if (!m || !t) return null;
+        const d1 = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+        const d0 = Date.UTC(+t[1], +t[2] - 1, +t[3]);
+        return Math.round((d1 - d0) / 86400000);
+      }
+
+      function formatDueLabel(dueStr, todayIso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dueStr || '').trim());
+        if (!m) return { text: dueStr || 'No date', cls: '' };
+        const dt = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+        const w = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getUTCDay()];
+        const mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getUTCMonth()];
+        const base = w + ' ' + dt.getUTCDate() + ' ' + mo;
+        const diff = daysFromToday(dueStr, todayIso);
+        if (diff === null) return { text: base, cls: '' };
+        if (diff < 0) return { text: base + ' · ' + Math.abs(diff) + 'd overdue', cls: 'urgent' };
+        if (diff === 0) return { text: 'Today · ' + dt.getUTCDate() + ' ' + mo, cls: 'urgent' };
+        if (diff === 1) return { text: 'Tomorrow · ' + dt.getUTCDate() + ' ' + mo, cls: 'urgent' };
+        if (diff <= 5) return { text: base + ' · ' + diff + 'd', cls: 'soon' };
+        return { text: base, cls: '' };
+      }
+
+      function statusClass(st) {
+        const s = String(st || '').toLowerCase();
+        if (s === 'blocked') return 'st-blocked';
+        if (s === 'done') return 'st-done';
+        if (s === 'in progress') return 'st-progress';
+        return 'st-todo';
+      }
+
+      function splitHardPrefix(taskTitle) {
+        const raw = String(taskTitle || '').trim();
+        if (/^HARD DEADLINE:\s*/i.test(raw)) {
+          return { hard: true, title: raw.replace(/^HARD DEADLINE:\s*/i, '') };
+        }
+        return { hard: false, title: raw };
+      }
+
+      async function unlockBoard(pinInput) {
+        const clean = String(pinInput || '').replace(/\D+/g, '');
+        if (clean.length !== 6) {
+          state.lockError = 'Enter all 6 digits (2-digit office room + last 4 digits of your mobile).';
+          render();
+          return;
+        }
+        state.pin = clean;
+        state.loading = true;
+        state.lockError = '';
+        render();
+        try {
+          const json = await callApi({ action: 'load' });
+          if (!json || !json.ok) {
+            state.unlocked = false;
+            state.lockError = (json && json.error) || 'Could not unlock board.';
+            state.loading = false;
+            render();
+            return;
+          }
+          state.data = json;
+          state.unlocked = true;
+          state.loading = false;
+          saveSession(clean, json);
+          render();
+        } catch (err) {
+          state.loading = false;
+          state.lockError = 'Network error reaching board API. Check your connection and try again.';
+          render();
+        }
+      }
+
+      async function refreshBoard(silent) {
+        if (!state.pin) return;
+        if (!silent) {
+          state.loading = true;
+          render();
+        }
+        try {
+          const json = await callApi({ action: 'load' });
+          if (json && json.ok) {
+            state.data = json;
+            saveSession(state.pin, json);
+            if (!silent) showToast('Synced with live Sheet');
+          } else if (json && json.code === 'unauthorized') {
+            clearSession();
+            return;
+          }
+        } catch (_) {
+          if (!silent) showToast('Offline - showing last synced board');
+        }
+        state.loading = false;
+        render();
+      }
+
+      async function resolveTask(taskId, noteText) {
+        if (!state.data || state.busyId) return;
+        state.busyId = taskId;
+        state.openDrawerId = '';
+        render();
+        try {
+          const json = await callApi({ action: 'resolve', id: taskId, note: noteText || '' });
+          if (json && json.ok) {
+            state.data = json;
+            saveSession(state.pin, json);
+            showToast('Marked Done by ' + json.me.name);
+          } else {
+            showToast((json && json.error) || 'Could not update task');
+          }
+        } catch (_) {
+          showToast('Connection failed - please retry');
+        }
+        state.busyId = '';
+        render();
+      }
+
+      async function updateTask(taskId, nextStatus, noteText) {
+        if (!state.data || state.busyId) return;
+        state.busyId = taskId;
+        state.openDrawerId = '';
+        render();
+        try {
+          const json = await callApi({
+            action: 'update',
+            id: taskId,
+            status: nextStatus || '',
+            note: noteText || ''
+          });
+          if (json && json.ok) {
+            state.data = json;
+            saveSession(state.pin, json);
+            showToast('Saved to Tracking Master');
+          } else {
+            showToast((json && json.error) || 'Could not save update');
+          }
+        } catch (_) {
+          showToast('Connection failed - please retry');
+        }
+        state.busyId = '';
+        render();
+      }
+
+      function renderLockScreen() {
+        return `
+          <div class="lock-shell">
+            <form class="lock-card" id="lockForm" autocomplete="off">
+              <span class="brand-eyebrow"><span class="brand-dot"></span>Syntrak Limited</span>
+              <h1>Syntrak Team Board</h1>
+              <p class="lock-sub">One live view of priorities, blockers, and decisions. Enter your 6-digit Team PIN once to unlock on this device.</p>
+              <label class="pin-label" for="pinField">6-digit Team PIN</label>
+              <input
+                id="pinField"
+                class="pin-input"
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="6"
+                placeholder="••••••"
+                value="${esc(state.pin)}"
+                ${state.loading ? 'disabled' : ''}
+                required
+              />
+              <p class="pin-hint">Our 2-digit Cyberport office room + last 4 digits of your mobile number.</p>
+              <label class="keep-row">
+                <input type="checkbox" id="keepBox" ${state.keep ? 'checked' : ''} />
+                <span>Keep unlocked on this phone or laptop</span>
+              </label>
+              <button type="submit" class="primary-btn" ${state.loading ? 'disabled' : ''}>
+                ${state.loading ? 'Verifying PIN...' : 'Open Team Board'}
+              </button>
+              <div class="lock-msg ${state.lockError ? 'err' : ''}">${esc(state.lockError)}</div>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderTaskCard(t, meName, todayIso) {
+        const isDone = /^done$/i.test(t.status);
+        const isBlocked = /^blocked$/i.test(t.status);
+        const mine = isAssignedTo(t.pic, meName);
+        const dueInfo = formatDueLabel(t.due, todayIso);
+        const parsed = splitHardPrefix(t.task);
+        const pics = String(t.pic || 'Unassigned').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        const busy = state.busyId === t.id;
+        const drawerOpen = state.openDrawerId === t.id;
+
+        const cardCls = [
+          'task-card',
+          isDone ? 'is-done' : (isBlocked ? 'is-blocked' : (mine ? 'is-mine' : ''))
+        ].filter(Boolean).join(' ');
+
+        return `
+          <article class="${cardCls}">
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="tid">${esc(t.id)}</span>
+                <span class="ws-tag">${esc(t.workstream || 'General')}</span>
+                ${parsed.hard && !isDone ? '<span class="hard-tag">HARD DEADLINE</span>' : ''}
+              </div>
+              <div class="meta-right">
+                ${t.due ? `<span class="due-pill ${isDone ? '' : dueInfo.cls}">${esc(dueInfo.text)}</span>` : ''}
+                <span class="st-pill ${statusClass(t.status)}">${esc(t.status)}</span>
+              </div>
+            </div>
+            <div class="task-title">${esc(parsed.title)}</div>
+            <div class="pic-row">
+              ${pics.map(function (p) {
+                const isMe = p.toLowerCase() === String(meName || '').toLowerCase();
+                return `<button type="button" class="pic-chip ${isMe ? 'me' : ''}" data-filter-pic="${esc(p)}">${esc(p)}</button>`;
+              }).join('')}
+            </div>
+            ${t.resolvedBy ? `<div class="resolved-banner">✓ Resolved by ${esc(t.resolvedBy)}</div>` : ''}
+            ${t.latestUpdate ? `<div class="update-box">${esc(t.latestUpdate)}</div>` : ''}
+            <div class="card-actions">
+              ${!isDone ? `
+                <button type="button" class="act-done-btn" data-resolve="${esc(t.id)}" ${busy ? 'disabled' : ''}>
+                  ${busy ? 'Saving...' : '✓ Mark Done'}
+                </button>
+                <button type="button" class="act-sec-btn ${isBlocked ? '' : 'warn'}" data-open-drawer="${esc(t.id)}" data-mode="block" ${busy ? 'disabled' : ''}>
+                  ${isBlocked ? 'Update Blocker' : 'Flag Blocker'}
+                </button>
+                <button type="button" class="act-sec-btn" data-open-drawer="${esc(t.id)}" data-mode="note" ${busy ? 'disabled' : ''}>
+                  + Note
+                </button>
+              ` : `
+                <button type="button" class="act-sec-btn" data-reopen="${esc(t.id)}" ${busy ? 'disabled' : ''}>
+                  ${busy ? 'Reopening...' : 'Reopen Task'}
+                </button>
+              `}
+            </div>
+            ${drawerOpen ? `
+              <form class="note-drawer" data-drawer-form="${esc(t.id)}">
+                <input
+                  type="text"
+                  class="note-in"
+                  name="noteText"
+                  maxlength="240"
+                  placeholder="${state.drawerMode === 'block' ? 'What is blocking this right now?' : 'Quick progress update (optional)...'}"
+                  required
+                />
+                <button type="submit" class="act-done-btn" style="${state.drawerMode === 'block' ? 'background:#b91c1c' : 'background:var(--syn-blue)'}">
+                  ${state.drawerMode === 'block' ? 'Save Blocker' : 'Save Note'}
+                </button>
+                <button type="button" class="act-sec-btn" data-close-drawer="1">Cancel</button>
+              </form>
+            ` : ''}
+          </article>
+        `;
+      }
+
+      function renderTasksTab(d) {
+        const meName = d.me.name;
+        const todayIso = d.todayIso;
+        const allActive = d.active || [];
+
+        // Count open tasks per teammate for dropdown
+        const personCounts = {};
+        allActive.forEach(function (t) {
+          if (/^done$/i.test(t.status)) return;
+          String(t.pic || '').split(',').forEach(function (raw) {
+            const p = raw.trim();
+            if (p) personCounts[p] = (personCounts[p] || 0) + 1;
+          });
+        });
+        const peopleSorted = Object.keys(personCounts).sort(function (a, b) {
+          if (a === meName) return -1;
+          if (b === meName) return 1;
+          return personCounts[b] - personCounts[a] || a.localeCompare(b);
+        });
+
+        const q = state.search.trim().toLowerCase();
+        const filtered = allActive.filter(function (t) {
+          const isDone = /^done$/i.test(t.status);
+          if (isDone) return false;
+          if (state.scope === 'mine' && !isAssignedTo(t.pic, meName)) return false;
+          if (state.scope === 'blocked' && !/^blocked$/i.test(t.status)) return false;
+          if (state.scope === 'week') {
+            const diff = daysFromToday(t.due, todayIso);
+            if (diff === null || diff > 7) return false;
+          }
+          if (state.person !== 'ALL' && !isAssignedTo(t.pic, state.person)) return false;
+          if (state.workstream !== 'All' && t.workstream !== state.workstream) return false;
+          if (q) {
+            const hay = (t.id + ' ' + t.task + ' ' + t.pic + ' ' + t.workstream + ' ' + t.latestUpdate).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        return `
+          <div class="filter-card">
+            <div class="filter-row">
+              <input
+                id="searchIn"
+                type="search"
+                class="search-in"
+                placeholder="Search task, ID, or keyword..."
+                value="${esc(state.search)}"
+              />
+              <select id="personSel" class="person-sel" aria-label="Filter by teammate">
+                <option value="ALL" ${state.person === 'ALL' ? 'selected' : ''}>All Teammates</option>
+                ${peopleSorted.map(function (p) {
+                  return `<option value="${esc(p)}" ${state.person === p ? 'selected' : ''}>${esc(p)} (${personCounts[p]})</option>`;
+                }).join('')}
+              </select>
+            </div>
+            <div class="filter-row">
+              <div class="chip-rail">
+                ${WORKSTREAMS.map(function (ws) {
+                  return `<button type="button" class="chip ${state.workstream === ws ? 'active' : ''}" data-ws="${esc(ws)}">${esc(ws)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <span class="section-title">${
+              state.scope === 'mine' ? ('Assigned to ' + esc(meName)) :
+              state.scope === 'week' ? 'Due in Next 7 Days' :
+              state.scope === 'blocked' ? 'Blocked Items' : 'Open Priorities'
+            }</span>
+            <span class="section-count">${filtered.length} open</span>
+          </div>
+
+          ${filtered.length ? `
+            <div class="task-list">
+              ${filtered.map(function (t) { return renderTaskCard(t, meName, todayIso); }).join('')}
+            </div>
+          ` : `
+            <div class="empty-box">
+              No open tasks match this filter.
+              ${(state.scope !== 'open' || state.person !== 'ALL' || state.workstream !== 'All' || state.search)
+                ? '<div style="margin-top:10px"><button type="button" class="act-sec-btn" id="resetFiltersBtn">Show all open tasks</button></div>'
+                : ''}
+            </div>
+          `}
+        `;
+      }
+
+      function renderResolvedTab(d) {
+        const meName = d.me.name;
+        const todayIso = d.todayIso;
+        const liveResolved = (d.active || []).filter(function (t) { return /^done$/i.test(t.status); });
+        const archivedDone = (d.done || []).filter(function (t) { return /^done$/i.test(t.status); });
+
+        // Build resolver scoreboard from liveResolved + recentActivity + resolvedCounts
+        const counts = Object.assign({}, d.resolvedCounts || {});
+        const resolvers = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+
+        const combined = liveResolved.concat(state.show2026Archive ? archivedDone : []);
+        const shown = combined.filter(function (t) {
+          if (state.resolverFilter === 'ALL') return true;
+          return String(t.resolvedBy || '').toLowerCase().indexOf(state.resolverFilter.toLowerCase()) === 0;
+        });
+
+        return `
+          <div class="section-head">
+            <span class="section-title">Resolved by Teammate</span>
+            <span class="section-count">${liveResolved.length} resolved this cycle</span>
+          </div>
+          ${resolvers.length ? `
+            <div class="score-grid">
+              <div class="score-card ${state.resolverFilter === 'ALL' ? 'active' : ''}" data-resolver="ALL">
+                <span class="score-name">Everyone</span>
+                <span class="score-badge">${resolvers.reduce(function (acc, k) { return acc + counts[k]; }, 0)}</span>
+              </div>
+              ${resolvers.map(function (who) {
+                return `
+                  <div class="score-card ${state.resolverFilter === who ? 'active' : ''}" data-resolver="${esc(who)}">
+                    <span class="score-name">${esc(who)}</span>
+                    <span class="score-badge">✓ ${counts[who]}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="zero-labour-note" style="margin-bottom:14px">
+              <span>Tap <strong>✓ Mark Done</strong> on any task you finish and your name + HKT timestamp will appear here automatically.</span>
+            </div>
+          `}
+
+          <div class="section-head">
+            <span class="section-title">Completed Tasks</span>
+            <button type="button" class="act-sec-btn" id="toggleArchiveBtn" style="padding:4px 9px;font-size:12px">
+              ${state.show2026Archive ? 'Hide 2026 Archive' : 'Show 2026 Archive (' + archivedDone.length + ')'}
+            </button>
+          </div>
+
+          ${shown.length ? `
+            <div class="task-list">
+              ${shown.map(function (t) { return renderTaskCard(t, meName, todayIso); }).join('')}
+            </div>
+          ` : `
+            <div class="empty-box">
+              No tasks marked Done in this cycle yet. Tap <strong>Show 2026 Archive</strong> above to view closed 2026 items.
+            </div>
+          `}
+        `;
+      }
+
+      function renderDecisionsTab(d) {
+        const list = d.decisions || [];
+        const q = state.search.trim().toLowerCase();
+        const filtered = list.filter(function (item) {
+          if (state.workstream !== 'All' && item.workstream !== state.workstream) return false;
+          if (q) {
+            const hay = (item.id + ' ' + item.topic + ' ' + item.decision + ' ' + item.pic).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        return `
+          <div class="filter-card">
+            <div class="filter-row">
+              <input
+                id="searchIn"
+                type="search"
+                class="search-in"
+                placeholder="Search decisions (e.g. V5, wired, NDA, Huafa)..."
+                value="${esc(state.search)}"
+              />
+            </div>
+            <div class="filter-row">
+              <div class="chip-rail">
+                ${WORKSTREAMS.map(function (ws) {
+                  return `<button type="button" class="chip ${state.workstream === ws ? 'active' : ''}" data-ws="${esc(ws)}">${esc(ws)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <span class="section-title">Decision Log (Newest First)</span>
+            <span class="section-count">${filtered.length} decisions</span>
+          </div>
+
+          <div class="task-list">
+            ${filtered.map(function (item) {
+              return `
+                <article class="task-card">
+                  <div class="card-meta">
+                    <div class="meta-left">
+                      <span class="tid">${esc(item.id)}</span>
+                      <span class="ws-tag">${esc(item.workstream)}</span>
+                    </div>
+                    <div class="meta-right">
+                      ${item.date ? `<span class="due-pill">${esc(item.date)}</span>` : ''}
+                      <span class="st-pill ${item.status === 'Superseded' ? 'st-todo' : 'st-done'}">${esc(item.status)}</span>
+                    </div>
+                  </div>
+                  <div class="task-title">${esc(item.topic)}</div>
+                  ${item.decision ? `<div class="update-box">${esc(item.decision)}</div>` : ''}
+                  <div class="pic-row" style="margin-bottom:0">
+                    <span class="pic-chip">${esc(item.pic)}</span>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderApp() {
+        const d = state.data;
+        const meName = d.me.name;
+        const todayIso = d.todayIso;
+        const openTasks = (d.active || []).filter(function (t) { return !/^done$/i.test(t.status); });
+        const mineCount = openTasks.filter(function (t) { return isAssignedTo(t.pic, meName); }).length;
+        const weekCount = openTasks.filter(function (t) {
+          const diff = daysFromToday(t.due, todayIso);
+          return diff !== null && diff <= 7;
+        }).length;
+        const blockedCount = openTasks.filter(function (t) { return /^blocked$/i.test(t.status); }).length;
+        const resolvedLiveCount = (d.active || []).filter(function (t) { return /^done$/i.test(t.status); }).length;
+
+        return `
+          <div class="app-wrap">
+            <header class="topbar">
+              <div class="topbar-inner">
+                <div class="brand-block">
+                  <div class="brand-mark">S</div>
+                  <div>
+                    <div class="brand-title">Syntrak Team Board</div>
+                    <div class="sync-sub">${state.loading ? 'Syncing live Sheet...' : ('Synced ' + esc(d.syncedAtHkt || 'just now'))}</div>
+                  </div>
+                </div>
+                <div class="top-actions">
+                  <button type="button" class="ghost-top-btn" id="refreshBtn" ${state.loading ? 'disabled' : ''}>↻ Refresh</button>
+                  ${d.sheetUrl ? `<a class="ghost-top-btn" href="${esc(d.sheetUrl)}" target="_blank" rel="noopener noreferrer">Sheet ↗</a>` : ''}
+                  <button type="button" class="me-pill" id="lockBtn" title="Signed in as ${esc(meName)} (tap to lock or switch)">${esc(meName)} ⎋</button>
+                </div>
+              </div>
+            </header>
+
+            <main class="main-pad">
+              <div class="zero-labour-note">
+                <span><strong>Zero spreadsheet upkeep:</strong> updates sync from WhatsApp &amp; catch-ups. Just check your items or tap <strong>Done</strong> when finished.</span>
+              </div>
+
+              <div class="kpi-grid">
+                <button type="button" class="kpi-tile ${state.tab === 'tasks' && state.scope === 'mine' ? 'active' : ''}" data-kpi="mine">
+                  <div class="kpi-num">${mineCount}</div>
+                  <div class="kpi-lbl">Mine (${esc(meName)})</div>
+                </button>
+                <button type="button" class="kpi-tile ${state.tab === 'tasks' && state.scope === 'week' ? 'active' : ''}" data-kpi="week">
+                  <div class="kpi-num">${weekCount}</div>
+                  <div class="kpi-lbl">Due in 7 Days</div>
+                </button>
+                <button type="button" class="kpi-tile danger ${state.tab === 'tasks' && state.scope === 'blocked' ? 'active' : ''}" data-kpi="blocked">
+                  <div class="kpi-num">${blockedCount}</div>
+                  <div class="kpi-lbl">Blocked</div>
+                </button>
+                <button type="button" class="kpi-tile good ${state.tab === 'resolved' ? 'active' : ''}" data-kpi="resolved">
+                  <div class="kpi-num">${resolvedLiveCount}</div>
+                  <div class="kpi-lbl">Resolved</div>
+                </button>
+              </div>
+
+              ${state.tab === 'tasks' ? renderTasksTab(d) :
+                state.tab === 'resolved' ? renderResolvedTab(d) :
+                renderDecisionsTab(d)}
+            </main>
+
+            <nav class="bottom-nav" aria-label="Board views">
+              <div class="bottom-nav-inner">
+                <button type="button" class="nav-btn ${state.tab === 'tasks' ? 'active' : ''}" data-tab="tasks">
+                  <span>Tasks</span>
+                  <span class="nav-count">${openTasks.length}</span>
+                </button>
+                <button type="button" class="nav-btn ${state.tab === 'resolved' ? 'active' : ''}" data-tab="resolved">
+                  <span>Resolved</span>
+                  <span class="nav-count">${resolvedLiveCount}</span>
+                </button>
+                <button type="button" class="nav-btn ${state.tab === 'decisions' ? 'active' : ''}" data-tab="decisions">
+                  <span>Decisions</span>
+                  <span class="nav-count">${(d.decisions || []).length}</span>
+                </button>
+              </div>
+            </nav>
+          </div>
+        `;
+      }
+
+      function bindEvents() {
+        const lockForm = document.getElementById('lockForm');
+        if (lockForm) {
+          const pinField = document.getElementById('pinField');
+          const keepBox = document.getElementById('keepBox');
+          if (keepBox) {
+            keepBox.addEventListener('change', function () { state.keep = keepBox.checked; });
+          }
+          lockForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            unlockBoard(pinField ? pinField.value : '');
+          });
+          return;
+        }
+
+        const refreshBtn = document.getElementById('refreshBtn');
+        if (refreshBtn) refreshBtn.addEventListener('click', function () { refreshBoard(false); });
+
+        const lockBtn = document.getElementById('lockBtn');
+        if (lockBtn) {
+          lockBtn.addEventListener('click', function () {
+            if (confirm('Lock Syntrak Team Board on this device?')) clearSession();
+          });
+        }
+
+        const searchIn = document.getElementById('searchIn');
+        if (searchIn) {
+          searchIn.addEventListener('input', function (e) {
+            const pos = e.target.selectionStart;
+            state.search = e.target.value;
+            render();
+            const next = document.getElementById('searchIn');
+            if (next) {
+              next.focus();
+              try { next.setSelectionRange(pos, pos); } catch (_) {}
+            }
+          });
+        }
+
+        const personSel = document.getElementById('personSel');
+        if (personSel) {
+          personSel.addEventListener('change', function (e) {
+            state.person = e.target.value;
+            if (state.person !== 'ALL' && state.scope === 'mine') state.scope = 'open';
+            render();
+          });
+        }
+
+        const resetBtn = document.getElementById('resetFiltersBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            state.scope = 'open';
+            state.person = 'ALL';
+            state.workstream = 'All';
+            state.search = '';
+            render();
+          });
+        }
+
+        const toggleArchiveBtn = document.getElementById('toggleArchiveBtn');
+        if (toggleArchiveBtn) {
+          toggleArchiveBtn.addEventListener('click', function () {
+            state.show2026Archive = !state.show2026Archive;
+            render();
+          });
+        }
+
+        document.querySelectorAll('[data-kpi]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            const k = el.getAttribute('data-kpi');
+            if (k === 'resolved') {
+              state.tab = 'resolved';
+            } else {
+              state.tab = 'tasks';
+              state.scope = state.scope === k ? 'open' : k;
+              if (state.scope === 'mine') state.person = 'ALL';
+            }
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-tab]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            state.tab = el.getAttribute('data-tab');
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-ws]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            state.workstream = el.getAttribute('data-ws');
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-filter-pic]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            const p = el.getAttribute('data-filter-pic');
+            state.tab = 'tasks';
+            state.scope = 'open';
+            state.person = state.person === p ? 'ALL' : p;
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-resolver]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            state.resolverFilter = el.getAttribute('data-resolver');
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-resolve]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            resolveTask(el.getAttribute('data-resolve'), '');
+          });
+        });
+
+        document.querySelectorAll('[data-reopen]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            updateTask(el.getAttribute('data-reopen'), 'In Progress', 'Reopened from Team Board');
+          });
+        });
+
+        document.querySelectorAll('[data-open-drawer]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            const id = el.getAttribute('data-open-drawer');
+            const mode = el.getAttribute('data-mode') || 'note';
+            if (state.openDrawerId === id && state.drawerMode === mode) {
+              state.openDrawerId = '';
+            } else {
+              state.openDrawerId = id;
+              state.drawerMode = mode;
+            }
+            render();
+            const inp = document.querySelector('[data-drawer-form="' + id + '"] input');
+            if (inp) inp.focus();
+          });
+        });
+
+        document.querySelectorAll('[data-close-drawer]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            state.openDrawerId = '';
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-drawer-form]').forEach(function (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const id = form.getAttribute('data-drawer-form');
+            const inp = form.querySelector('input[name="noteText"]');
+            const txt = inp ? inp.value.trim() : '';
+            if (!txt) return;
+            if (state.drawerMode === 'block') {
+              updateTask(id, 'Blocked', txt);
+            } else {
+              updateTask(id, '', txt);
+            }
+          });
+        });
+      }
+
+      function render() {
+        const root = document.getElementById('root');
+        if (!root) return;
+        root.innerHTML = (!state.unlocked || !state.data) ? renderLockScreen() : renderApp();
+        bindEvents();
+      }
+
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+
+      loadSaved();
+      render();
+      if (state.unlocked && state.pin) {
+        refreshBoard(true);
+      }
+    })();
+  </script>
+</body>
+</html>
